@@ -1,10 +1,14 @@
 # Loka Vision Pro — website
 
-Website and APK downloads for Loka Vision Pro, mixed reality for Android phones in VR viewers.
+Website and downloads for Loka Vision Pro, mixed reality for Android phones in VR viewers.
 
-Live at https://malikelbialy.github.io/Loka_Vision_Pro/
+Live at https://malikelbialy.github.io/loka-v2-pro/
 
-The download buttons point at the latest release of this repository, so every release needs these two files:
+## Installing
+
+Run [`Install-Loka-Vision-Pro.bat`](Install-Loka-Vision-Pro.bat) on Windows 10/11 with the phone plugged in (USB debugging on). It downloads Google's `platform-tools-latest-windows.zip`, installs the right APK with `adb install`, installs Shizuku and starts it over the cable. After the phone restarts, run it again and choose option 2.
+
+The download buttons and the installer use the latest release of this repository, which must hold:
 
 - `Loka_Vision_Pro-arm64.apk`
 - `Loka_Vision_Pro-armv7.apk`

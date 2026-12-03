@@ -4,34 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loka Vision Pro — Mixed reality on the phone you already own</title>
-<meta name="description" content="Loka Vision Pro turns an Android phone and a cheap VR viewer into a mixed reality headset: camera passthrough, 6DoF tracking with ARCore, hand tracking and an OpenXR runtime. Free APK, GPL-3.0.">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="logo.jpg">
+<meta name="description" content="Loka Vision Pro turns an Android phone and a cheap VR viewer into a mixed reality headset: camera passthrough, 6DoF tracking with ARCore, hand tracking and an OpenXR runtime. Free, GPL-3.0, installed from your PC.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Loka Vision Pro">
-<meta property="og:description" content="Mixed reality on the phone you already own. Free APK for Android 8.0+.">
+<meta property="og:description" content="Mixed reality on the phone you already own. Free for Android 8.0+.">
 <meta property="og:image" content="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0a;
-    --bg-raised: #121212;
-    --ink: #ecebe6;
-    --ink-muted: #9a978f;
-    --line: #262626;
-    --cyan: #2fd6c8;
-    --magenta: #e45cff;
-    --amber: #ffcf4a;
-    --radius: 10px;
-    --wrap: 1120px;
+    /* sampled from the logo */
+    --cyan: #00eaf5;
+    --teal: #00adab;
+    --sky: #39d6ff;
+    --violet: #c098f1;
+    --magenta: #dc5fd4;
+    --orange: #ffab58;
+    --yellow: #fee473;
+    --mint: #3eb59f;
+
+    --bg: #050506;
+    --surface: #0d0e11;
+    --surface-2: #14161a;
+    --line: #23252b;
+    --ink: #f2f2ef;
+    --ink-soft: #cfd0d3;
+    --muted: #9a9ca3;
+
+    --radius: 12px;
+    --wrap: 1160px;
     --gutter: clamp(20px, 5vw, 48px);
+    --label-col: 220px;
+    --col-gap: 48px;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --spectrum: linear-gradient(90deg, var(--cyan), var(--sky) 22%, var(--violet) 44%, var(--magenta) 62%, var(--orange) 82%, var(--yellow));
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
@@ -42,249 +56,256 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  a { color: var(--cyan); text-underline-offset: 3px; }
+  a { color: var(--sky); text-underline-offset: 3px; }
   a:hover { color: var(--ink); }
   :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+  code, kbd { font-family: var(--mono); font-size: 0.88em; }
+  kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); }
 
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-  .mono { font-family: var(--mono); font-size: 0.82em; letter-spacing: 0.01em; }
-  .muted { color: var(--ink-muted); }
+  .muted { color: var(--muted); }
 
   .skip {
     position: absolute; left: 12px; top: -60px;
     background: var(--cyan); color: #000; padding: 10px 14px; border-radius: 6px;
-    font-weight: 600; text-decoration: none; z-index: 20;
+    font-weight: 600; text-decoration: none; z-index: 30;
   }
   .skip:focus { top: 12px; }
 
   /* ---------- header ---------- */
   .site-header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(10, 10, 10, 0.94);
-    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(5, 5, 6, 0.95);
   }
-  .site-header .wrap {
-    display: flex; align-items: center; gap: 28px; height: 64px;
-  }
+  /* the logo's ribbon, once, as the page's signature line */
+  .site-header::after { content: ""; display: block; height: 2px; background: var(--spectrum); }
+  .site-header .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
   .brand {
     display: flex; align-items: center; gap: 10px;
     color: var(--ink); text-decoration: none;
-    font-weight: 700; font-stretch: 110%; letter-spacing: -0.01em;
+    font-weight: 700; font-stretch: 108%; letter-spacing: -0.01em; font-size: 18px;
   }
   .brand:hover { color: var(--ink); }
-  .brand-mark {
-    display: block; flex: none; width: 34px; height: 34px; border-radius: 8px;
-    overflow: hidden; background: #000;
-  }
-  /* the source logo sits on a wide black field; zoom in on the mark */
-  .brand-mark img { display: block; width: 100%; height: 100%; transform: scale(1.75); }
-  .brand small { font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--ink-muted); }
-  .nav { display: flex; gap: 22px; margin-left: auto; }
-  .nav a { color: var(--ink-muted); text-decoration: none; font-size: 15px; }
+  .brand img { width: 36px; height: 36px; display: block; }
+  .nav { display: flex; gap: 24px; margin-left: auto; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
   .nav a:hover { color: var(--ink); }
-  .header-cta { margin-left: 4px; }
 
   /* ---------- buttons ---------- */
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 12px 20px; border-radius: 8px;
+    padding: 13px 20px; border-radius: 9px;
     font: 600 16px/1.2 var(--sans); text-decoration: none;
-    border: 1px solid transparent; cursor: pointer;
+    border: 1px solid transparent; cursor: pointer; background: none; color: inherit;
     transition: background-color .15s ease, color .15s ease, border-color .15s ease;
   }
-  .btn-primary { background: var(--cyan); color: #04110f; }
-  .btn-primary:hover { background: var(--ink); color: #000; }
-  .btn-primary:active { background: #b9b7b0; }
-  .btn-ghost { border-color: var(--line); color: var(--ink); }
-  .btn-ghost:hover { border-color: var(--ink-muted); color: var(--ink); }
-  .btn-ghost:active { background: var(--bg-raised); }
-  .btn-sm { padding: 8px 14px; font-size: 14px; }
   .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary { background: var(--cyan); color: #001417; }
+  .btn-primary:hover { background: var(--ink); color: #000; }
+  .btn-primary:active { background: var(--teal); color: #001417; }
+  .btn-ghost { border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--muted); color: var(--ink); }
+  .btn-ghost:active { background: var(--surface-2); }
+  .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 8px; }
 
   /* ---------- hero ---------- */
-  .hero { padding-block: clamp(48px, 9vw, 104px) clamp(40px, 7vw, 80px); }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center;
-  }
-  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--ink-muted); margin: 0 0 18px; }
+  .hero { padding-block: clamp(52px, 9vw, 112px) clamp(48px, 7vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0 0 20px; }
   .eyebrow b { color: var(--cyan); font-weight: 500; }
   h1 {
-    margin: 0; font-weight: 800; font-stretch: 72%;
-    font-size: clamp(46px, 7.6vw, 92px); line-height: 0.94; letter-spacing: -0.02em;
+    margin: 0; font-weight: 800; font-stretch: 70%;
+    font-size: clamp(48px, 7.8vw, 96px); line-height: 0.93; letter-spacing: -0.02em;
     text-transform: uppercase;
   }
-  h1 em { font-style: normal; color: var(--cyan); }
-  .lede { margin: 26px 0 32px; max-width: 34em; color: #cfcdc7; font-size: 18px; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
-  .hero-note { margin: 18px 0 0; font-size: 14px; }
+  h1 .c { color: var(--cyan); }
+  h1 .m { color: var(--magenta); }
+  .lede { margin: 26px 0 32px; max-width: 34em; color: var(--ink-soft); font-size: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+  .hero-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
 
   /* stereo viewport: what the phone shows inside the viewer */
   .stereo {
     position: relative;
-    background: #000; border: 1px solid var(--line); border-radius: 22px;
+    background: #000; border: 1px solid var(--line); border-radius: 24px;
     padding: 14px; aspect-ratio: 2 / 1.08;
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   }
-  .stereo::after {
-    content: ""; position: absolute; top: 14px; bottom: 14px; left: 50%; width: 1px;
-    background: #1c1c1c;
-  }
+  .stereo::after { content: ""; position: absolute; top: 14px; bottom: 14px; left: 50%; width: 1px; background: #1a1b1f; }
   .eye {
     position: relative; overflow: hidden; border-radius: 50% / 46%;
     background:
       radial-gradient(ellipse at 50% 50%, transparent 52%, #000 78%),
-      linear-gradient(180deg, #1d1f22 0%, #15171a 58%, #26221d 58.2%, #1b1915 100%);
+      linear-gradient(180deg, #1b1d21 0%, #131519 58%, #24201c 58.2%, #191714 100%);
   }
   .scene { position: absolute; inset: 0; }
-  .eye--right .scene { transform: translateX(-5px); }
   .eye--left .scene { transform: translateX(5px); }
+  .eye--right .scene { transform: translateX(-5px); }
   .panel {
-    position: absolute; left: 22%; top: 22%; width: 56%; height: 40%;
-    background: #f1efe9; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.08);
-    overflow: hidden;
+    position: absolute; left: 24%; top: 20%; width: 52%; height: 44%;
+    background: #0b0c0f; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255,255,255,.14);
+    display: grid; place-items: center; overflow: hidden;
   }
-  .panel-bar {
-    height: 18%; background: #d9d6ce; display: flex; align-items: center; gap: 3px; padding: 0 6%;
-  }
-  .panel-bar i { display: block; width: 5px; height: 5px; border-radius: 50%; background: #a8a49b; }
-  .panel-bar span { margin-left: 6%; height: 40%; flex: 1; background: #ecebe6; border-radius: 3px; }
-  .panel-body { padding: 8% 8% 0; display: grid; gap: 7%; }
-  .panel-body span { display: block; height: 7px; background: #cfccc4; border-radius: 2px; }
-  .panel-body span:nth-child(1) { width: 70%; background: #1b1b1b; height: 9px; }
-  .panel-body span:nth-child(3) { width: 82%; }
-  .clock {
-    position: absolute; right: 16%; top: 14%;
-    font: 500 10px/1 var(--mono); color: #ecebe6; opacity: .85;
-  }
-  .pinch {
-    position: absolute; left: 56%; top: 50%; width: 12px; height: 12px; border-radius: 50%;
-    border: 2px solid var(--magenta);
-  }
-  .pinch::after {
-    content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--magenta);
-  }
-  .dock {
-    position: absolute; left: 32%; right: 32%; bottom: 20%; height: 7%;
-    display: flex; justify-content: space-between;
-  }
-  .dock b { width: 16%; aspect-ratio: 1; border-radius: 3px; background: #3a3a3a; }
-  .dock b:nth-child(2) { background: var(--cyan); }
-  .dock b:nth-child(4) { background: var(--amber); }
+  .panel img { width: 46%; height: auto; display: block; }
+  .panel-bar { position: absolute; left: 0; right: 0; top: 0; height: 14%; display: flex; align-items: center; gap: 3px; padding: 0 6%; background: #15171b; }
+  .panel-bar i { display: block; width: 4px; height: 4px; border-radius: 50%; background: #4a4d55; }
+  .clock { position: absolute; right: 16%; top: 12%; font: 500 10px/1 var(--mono); color: var(--ink); opacity: .85; }
+  .pinch { position: absolute; left: 60%; top: 55%; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--magenta); }
+  .pinch::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--magenta); }
+  .dock { position: absolute; left: 32%; right: 32%; bottom: 18%; height: 7%; display: flex; justify-content: space-between; }
+  .dock b { width: 16%; aspect-ratio: 1; border-radius: 3px; background: #34363d; }
+  .dock b:nth-child(1) { background: var(--cyan); }
+  .dock b:nth-child(3) { background: var(--violet); }
+  .dock b:nth-child(4) { background: var(--yellow); }
   .stereo-caption {
     display: flex; justify-content: space-between; gap: 12px; margin-top: 12px;
-    font: 400 12px/1.4 var(--mono); color: var(--ink-muted);
+    font: 400 12px/1.4 var(--mono); color: var(--muted);
   }
 
   /* ---------- sections ---------- */
   section { border-top: 1px solid var(--line); }
-  .section { padding-block: clamp(56px, 8vw, 96px); }
-  .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; margin-bottom: 44px; }
-  .section-head .label { font-family: var(--mono); font-size: 13px; color: var(--ink-muted); padding-top: 10px; }
+  .section { padding-block: clamp(60px, 8vw, 104px); }
+  .section-head { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 20px var(--col-gap); margin-bottom: 44px; }
+  .label { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 12px; }
+  .label::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 10px; background: var(--accent, var(--cyan)); vertical-align: 1px; }
   h2 {
     margin: 0; font-weight: 750; font-stretch: 80%;
-    font-size: clamp(30px, 4.2vw, 48px); line-height: 1.02; letter-spacing: -0.015em;
-    max-width: 18em;
+    font-size: clamp(31px, 4.3vw, 50px); line-height: 1.02; letter-spacing: -0.015em; max-width: 18em;
   }
-  .section-head p { grid-column: 2; margin: 0; max-width: 38em; color: #cfcdc7; }
+  .section-head p { grid-column: 2; margin: 0; max-width: 40em; color: var(--ink-soft); }
+
+  /* install */
+  #install { --accent: var(--cyan); background: var(--surface); }
+  .install-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: var(--col-gap); align-items: start; }
+  .install-grid > * { min-width: 0; }
+  .steps { list-style: none; margin: 0 0 28px; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .steps li::before {
+    content: counter(s); grid-row: span 2; display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 50%; font: 600 14px/1 var(--mono); color: #000;
+    background: var(--c);
+  }
+  .steps li:nth-child(1) { --c: var(--cyan); }
+  .steps li:nth-child(2) { --c: var(--violet); }
+  .steps li:nth-child(3) { --c: var(--yellow); }
+  .steps h3 { margin: 4px 0 0; font-size: 19px; font-weight: 650; font-stretch: 96%; }
+  .steps p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .install-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .install-cta small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .terminal { border: 1px solid var(--line); border-radius: var(--radius); background: #070809; overflow: hidden; }
+  .terminal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--mono); color: var(--muted); }
+  .terminal pre { margin: 0; padding: 18px 18px 20px; font: 400 13px/1.75 var(--mono); color: var(--ink-soft); overflow-x: auto; white-space: pre; }
+  .t-step { color: var(--cyan); }
+  .t-ok { color: var(--mint); }
+  .t-dim { color: #6c6f77; }
+  .t-ask { color: var(--yellow); }
+
+  .manual { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .manual summary {
+    cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .manual summary::-webkit-details-marker { display: none; }
+  .manual summary::after { content: "+"; font: 500 20px/1 var(--mono); color: var(--muted); }
+  .manual[open] summary::after { content: "–"; }
+  .manual summary:hover { color: var(--cyan); }
+  .manual-body { padding: 0 18px 18px; color: var(--ink-soft); font-size: 15px; }
+  .manual-body ol { margin: 0 0 14px; padding-left: 1.3em; }
+  .manual-body li { margin-bottom: 6px; }
+  .cmd {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    padding: 10px 10px 10px 14px; margin-top: 8px; border-radius: 8px; background: #070809; border: 1px solid var(--line);
+  }
+  .cmd code { white-space: pre-wrap; word-break: break-all; color: var(--ink); }
+  .copy {
+    font: 500 12px/1 var(--mono); padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); cursor: pointer; min-width: 74px;
+  }
+  .copy:hover { border-color: var(--muted); color: var(--ink); }
+  .copy[data-state="done"] { border-color: var(--mint); color: var(--mint); }
+  .copy[data-state="fail"] { border-color: var(--orange); color: var(--orange); }
+  .apk-links { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 
   /* sequence */
-  .sequence { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-  .sequence li {
-    counter-increment: step;
-    display: grid; grid-template-columns: 220px 1fr 1fr; gap: 12px 48px;
-    padding: 26px 0; border-top: 1px solid var(--line);
-  }
-  .sequence li::before {
-    content: "0" counter(step);
-    font: 500 14px/1.9 var(--mono); color: var(--ink-muted);
-  }
+  #inside { --accent: var(--violet); }
+  .sequence { list-style: none; margin: 0; padding: 0; }
+  .sequence li { display: grid; grid-template-columns: var(--label-col) 1fr 1fr; gap: 12px var(--col-gap); padding: 26px 0; border-top: 1px solid var(--line); }
+  .sequence .n { font: 500 14px/1.9 var(--mono); color: var(--c); }
+  .sequence li:nth-child(1) { --c: var(--cyan); }
+  .sequence li:nth-child(2) { --c: var(--violet); }
+  .sequence li:nth-child(3) { --c: var(--magenta); }
+  .sequence li:nth-child(4) { --c: var(--yellow); }
   .sequence h3 { margin: 0; font-size: 22px; font-weight: 650; font-stretch: 95%; line-height: 1.25; }
-  .sequence p { margin: 0; color: #c6c4be; }
+  .sequence p { margin: 0; color: var(--ink-soft); }
 
   /* spec sheet */
-  .spec { margin: 0; display: grid; grid-template-columns: 268px 1fr; }
+  #specs { --accent: var(--magenta); }
+  .spec { margin: 0; display: grid; grid-template-columns: calc(var(--label-col) + var(--col-gap)) 1fr; }
   .spec dt, .spec dd { padding: 18px 0; border-top: 1px solid var(--line); margin: 0; }
-  .spec dt { font: 500 13px/1.8 var(--mono); color: var(--ink-muted); padding-right: 24px; }
-  .spec dd { color: #dddbd5; }
-  .spec dd .tag {
+  .spec dt { font: 500 13px/1.8 var(--mono); color: var(--muted); padding-right: 24px; }
+  .spec dd { color: #e1e2e4; }
+  .tag {
     display: inline-block; font: 500 11px/1 var(--mono); padding: 4px 7px; margin-left: 8px;
-    border: 1px solid #3a3a3a; border-radius: 4px; color: var(--amber); vertical-align: 2px;
+    border: 1px solid rgba(192, 152, 241, .45); border-radius: 4px; color: var(--violet); vertical-align: 2px;
   }
 
   /* viewers */
-  .viewers-layout { display: grid; grid-template-columns: 220px 1fr; gap: 24px 48px; }
-  .big-number { font-weight: 800; font-stretch: 62%; font-size: clamp(96px, 14vw, 168px); line-height: .85; letter-spacing: -0.03em; }
-  .big-number + p { margin: 10px 0 0; font-family: var(--mono); font-size: 13px; color: var(--ink-muted); }
+  #viewers { --accent: var(--orange); }
+  .viewers-layout { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 24px var(--col-gap); }
+  .big-number { font-weight: 800; font-stretch: 62%; font-size: clamp(100px, 14vw, 176px); line-height: .84; letter-spacing: -0.03em; color: var(--orange); }
+  .big-number + p { margin: 10px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .viewer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .viewer-list li {
-    font: 500 14px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px;
-  }
-  .viewer-list li.more { color: var(--ink-muted); border-style: dashed; }
-  .viewers-copy { margin: 0 0 24px; max-width: 38em; color: #cfcdc7; }
-
-  /* install */
-  .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  .steps { margin: 0; padding: 0 0 0 1.4em; }
-  .steps li { padding: 0 0 18px 6px; color: #dddbd5; }
-  .steps li::marker { font-family: var(--mono); color: var(--cyan); }
-  .downloads { border: 1px solid var(--line); border-radius: var(--radius); }
-  .download-row {
-    display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center;
-    padding: 20px 22px;
-  }
-  .download-row + .download-row { border-top: 1px solid var(--line); }
-  .download-row h3 { margin: 0; font: 500 15px/1.3 var(--mono); }
-  .download-row p { margin: 0; grid-column: 1; font-size: 14px; color: var(--ink-muted); }
-  .download-row .btn { grid-row: 1 / span 2; grid-column: 2; }
-  .requirements { margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-muted); }
-  .requirements li { padding: 4px 0; }
-  .requirements b { color: var(--ink); font-weight: 600; }
+  .viewer-list li { font: 500 14px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; }
+  .viewer-list li.more { color: var(--muted); border-style: dashed; }
+  .viewers-copy { margin: 0 0 24px; max-width: 40em; color: var(--ink-soft); }
 
   /* limits */
-  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
-  .limits h3 { margin: 0 0 6px; font-size: 13px; font-family: var(--mono); font-weight: 500; color: var(--ink-muted); }
+  #limits { --accent: var(--yellow); }
+  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--col-gap); }
+  .limits h3 { margin: 0 0 6px; font: 500 13px/1.5 var(--mono); color: var(--muted); }
   .limits ul { margin: 0 0 32px; padding: 0; list-style: none; }
-  .limits li { padding: 14px 0; border-top: 1px solid var(--line); color: #dddbd5; }
+  .limits li { padding: 14px 0; border-top: 1px solid var(--line); color: #e1e2e4; }
 
   /* source */
-  .source-box {
-    display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end;
-    padding: 32px; background: var(--bg-raised); border-radius: var(--radius);
-  }
-  .source-box p { margin: 0 0 12px; max-width: 40em; color: #cfcdc7; }
+  #source { --accent: var(--mint); }
+  .source-box { display: grid; grid-template-columns: 1fr auto; gap: 24px var(--col-gap); align-items: end; padding: 32px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); }
+  .source-box p { margin: 0 0 12px; max-width: 42em; color: var(--ink-soft); }
   .source-box p:last-child { margin: 0; }
-  .credits { margin-top: 28px; font-size: 14px; color: var(--ink-muted); max-width: 52em; }
+  .credits { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 54em; }
 
   /* footer */
-  .site-footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: 14px; color: var(--ink-muted); }
+  .site-footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: 14px; color: var(--muted); }
   .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-  .site-footer a { color: var(--ink-muted); }
+  .site-footer a { color: var(--muted); }
   .site-footer a:hover { color: var(--ink); }
   .site-footer .brand { margin-right: auto; font-size: 15px; }
+  .site-footer .brand img { width: 28px; height: 28px; }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 960px) {
-    .hero-grid { grid-template-columns: 1fr; }
+  @media (max-width: 980px) {
+    .hero-grid, .install-grid { grid-template-columns: 1fr; }
     .section-head, .viewers-layout, .spec { grid-template-columns: 1fr; }
     .section-head p { grid-column: 1; }
-    .section-head .label { padding-top: 0; }
-    .sequence li { grid-template-columns: 56px 1fr; }
+    .label { padding-top: 0; }
+    .sequence li { grid-template-columns: 48px 1fr; }
     .sequence li p { grid-column: 2; }
     .spec dt { padding-bottom: 0; }
     .spec dd { border-top: 0; padding-top: 4px; }
-    .install-grid, .limits { grid-template-columns: 1fr; }
+    .limits { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .nav { display: none; }
     .header-cta { margin-left: auto; }
     .source-box { grid-template-columns: 1fr; padding: 24px; }
-    .download-row { grid-template-columns: 1fr; }
-    .download-row .btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
+    .terminal pre { font-size: 12px; }
   }
   @media (max-width: 420px) {
-    .brand small { display: none; }
     .stereo { padding: 10px; gap: 6px; border-radius: 16px; }
     .stereo-caption { flex-direction: column; gap: 2px; }
+    .cmd { grid-template-columns: 1fr; }
+    .copy { justify-self: start; }
   }
 </style>
 </head>
@@ -294,17 +315,16 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Loka Vision Pro, back to top">
-      <span class="brand-mark"><img src="logo.jpg" alt="" width="34" height="34"></span>
+      <img src="logo-mark.png" alt="" width="36" height="36">
       <span>Loka Vision Pro</span>
-      <small>Android XR</small>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="#install">Install</a>
       <a href="#inside">Inside the viewer</a>
       <a href="#specs">Specs</a>
-      <a href="#install">Install</a>
       <a href="#source">Source</a>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#install">Get the APK</a>
+    <a class="btn btn-primary btn-sm header-cta" href="#install">Install</a>
   </div>
 </header>
 
@@ -312,25 +332,25 @@
   <div class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow"><b>Free APK</b> · Android 8.0+ · GPL-3.0</p>
-        <h1>Your phone is <em>already</em> a headset.</h1>
+        <p class="eyebrow"><b>Free</b> · Android 8.0+ · GPL-3.0</p>
+        <h1>Your phone is <span class="c">already</span> a <span class="m">headset.</span></h1>
         <p class="lede">Slide it into a cheap VR viewer and Loka Vision Pro opens up the room around you: camera passthrough, 6DoF tracking through ARCore, and windows you move with a pinch of your fingers.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#install">
+          <a class="btn btn-primary" href="Install-Loka-Vision-Pro.bat" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
-            Download for Android
+            Get the Windows installer
           </a>
-          <a class="btn btn-ghost" href="#specs">Read the spec sheet</a>
+          <a class="btn btn-ghost" href="#install">How installing works</a>
         </div>
-        <p class="hero-note muted">No account, no ads, no in-app purchases.</p>
+        <p class="hero-note">Installs over USB with Google's platform-tools. No APK opened from the browser.</p>
       </div>
 
       <figure style="margin:0">
-        <div class="stereo" role="img" aria-label="Side-by-side stereo view as rendered on the phone: a browser window floats in the room, a pinch cursor sits on it, and an app dock hovers below.">
+        <div class="stereo" role="img" aria-label="Side-by-side stereo view as the phone renders it: a Loka Vision Pro window floats in the room, a pinch cursor rests on it and an app dock hovers below.">
           <div class="eye eye--left" aria-hidden="true">
             <div class="scene">
               <span class="clock">14:20</span>
-              <div class="panel"><div class="panel-bar"><i></i><i></i><i></i><span></span></div><div class="panel-body"><span></span><span></span><span></span></div></div>
+              <div class="panel"><div class="panel-bar"><i></i><i></i><i></i></div><img src="logo-mark.png" alt=""></div>
               <span class="pinch"></span>
               <div class="dock"><b></b><b></b><b></b><b></b></div>
             </div>
@@ -338,16 +358,87 @@
           <div class="eye eye--right" aria-hidden="true">
             <div class="scene">
               <span class="clock">14:20</span>
-              <div class="panel"><div class="panel-bar"><i></i><i></i><i></i><span></span></div><div class="panel-body"><span></span><span></span><span></span></div></div>
+              <div class="panel"><div class="panel-bar"><i></i><i></i><i></i></div><img src="logo-mark.png" alt=""></div>
               <span class="pinch"></span>
               <div class="dock"><b></b><b></b><b></b><b></b></div>
             </div>
           </div>
         </div>
-        <figcaption class="stereo-caption"><span>SBS render · left / right eye</span><span>Passthrough + browser window</span></figcaption>
+        <figcaption class="stereo-caption"><span>SBS render · left / right eye</span><span>Passthrough + app window</span></figcaption>
       </figure>
     </div>
   </div>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <span class="label">Install</span>
+        <h2 id="install-title">Installed from your PC, in one file.</h2>
+        <p>Phones often block a large APK opened from the browser as unsafe. The installer puts Loka Vision Pro on the phone over USB with Google's own tools, then switches on Shizuku so your Android apps can open in windows.</p>
+      </div>
+      <div class="install-grid">
+        <div>
+          <ol class="steps">
+            <li>
+              <h3>Turn on USB debugging</h3>
+              <p>Settings › About phone: tap <b>Build number</b> 7 times. Then Settings › Developer options › <b>USB debugging</b>.</p>
+            </li>
+            <li>
+              <h3>Run the installer on Windows</h3>
+              <p>Double-click <code>Install-Loka-Vision-Pro.bat</code>, choose <kbd>1</kbd>, and plug the phone in with a data cable.</p>
+            </li>
+            <li>
+              <h3>Tap Allow, twice</h3>
+              <p>Once for USB debugging when you plug in, once for Shizuku when Loka Vision Pro opens. That's every tap it needs.</p>
+            </li>
+          </ol>
+          <div class="install-cta">
+            <a class="btn btn-primary" href="Install-Loka-Vision-Pro.bat" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+              Download installer
+            </a>
+            <small>Windows 10 / 11 · 7 KB · fetches about 350 MB</small>
+          </div>
+        </div>
+
+        <div>
+          <div class="terminal" aria-label="What the installer prints while it works">
+            <div class="terminal-bar"><span>Install-Loka-Vision-Pro.bat</span><span>Windows</span></div>
+<pre><span class="t-dim">  1  Install or update Loka Vision Pro, then start Shizuku</span>
+<span class="t-dim">  2  Only start Shizuku again</span>
+<span class="t-ask">  Choose 1 or 2: 1</span>
+
+<span class="t-step">==> Getting Google's platform-tools (adb)</span>
+<span class="t-ok">    platform-tools ready</span>
+<span class="t-step">==> Connect your phone</span>
+    Waiting for you to tap "Allow" on the phone...
+<span class="t-ok">    Connected: Galaxy A54</span>
+<span class="t-step">==> Downloading Loka Vision Pro (arm64)</span>
+<span class="t-step">==> Installing Loka Vision Pro</span>
+<span class="t-ok">    Loka Vision Pro installed</span>
+<span class="t-step">==> Starting Shizuku over the cable</span>
+<span class="t-ok">    Shizuku is running</span>
+<span class="t-step">==> Opening Loka Vision Pro</span></pre>
+          </div>
+
+          <details class="manual">
+            <summary>Rather type the commands yourself?</summary>
+            <div class="manual-body">
+              <ol>
+                <li>Download <a href="https://dl.google.com/android/repository/platform-tools-latest-windows.zip">platform-tools-latest-windows.zip</a> from Google and extract it.</li>
+                <li>Download the APK for your phone into the same <code>platform-tools</code> folder.</li>
+                <li>Open a terminal in that folder, plug the phone in and run:</li>
+              </ol>
+              <div class="cmd"><code>adb devices</code><button class="copy" type="button" data-copy="adb devices">Copy</button></div>
+              <div class="cmd"><code>adb install -r Loka_Vision_Pro-arm64.apk</code><button class="copy" type="button" data-copy="adb install -r Loka_Vision_Pro-arm64.apk">Copy</button></div>
+              <div class="cmd"><code>adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh</code><button class="copy" type="button" data-copy="adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh">Copy</button></div>
+              <p class="apk-links">APK files: <a href="https://github.com/malikelbialy/loka-v2-pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> (almost every phone since 2017, ~345 MB) · <a href="https://github.com/malikelbialy/loka-v2-pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a> (older 32-bit phones, ~290 MB). Shizuku must be installed and opened once before its start command works.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="inside" aria-labelledby="inside-title">
     <div class="wrap section">
@@ -357,20 +448,24 @@
       </div>
       <ol class="sequence">
         <li>
+          <span class="n">01</span>
           <h3>The room comes back</h3>
           <p>The rear camera feeds the display, so you still see your desk, your hands and the door. On phones with ARCore you get full 6DoF: lean in and things get closer. Without ARCore it falls back to 3DoF head rotation.</p>
         </li>
         <li>
+          <span class="n">02</span>
           <h3>Your hands become the controller</h3>
           <p>Hand and arm tracking runs on the phone's NPU or GPU. Pinch to click, touch a panel directly to press it, open your palm to bring up the menu.</p>
         </li>
         <li>
+          <span class="n">03</span>
           <h3>Windows go wherever you leave them</h3>
-          <p>Browse in a full GeckoView browser, keep a clock or calendar beside it, and open Android apps in windows when Shizuku is installed.</p>
+          <p>Browse in a full GeckoView browser, keep a clock or calendar beside it, and open your Android apps in windows through Shizuku, which the installer starts for you.</p>
         </li>
         <li>
+          <span class="n">04</span>
           <h3>Switch to VR when you want the room gone</h3>
-          <p>One toggle swaps passthrough for a 360° environment rendered side by side. Pick the Hyper interface or the Horizon-style Meta interface.</p>
+          <p>One toggle swaps passthrough for a 360° environment rendered side by side. Pick the Loka interface or the Horizon-style Meta interface.</p>
         </li>
       </ol>
     </div>
@@ -381,7 +476,7 @@
       <div class="section-head">
         <span class="label">Spec sheet</span>
         <h2 id="specs-title">Everything it does, listed plainly.</h2>
-        <p>Items marked partial work today but depend on your phone or on something you install separately.</p>
+        <p>Items marked partial work today but depend on your phone or on something outside the app.</p>
       </div>
       <dl class="spec">
         <dt>Tracking</dt>
@@ -393,17 +488,17 @@
         <dt>Hands</dt>
         <dd>Hand and arm tracking (RTMPose / MediaPipe) on NPU or GPU, pinch, palm menu, Direct Touch <span class="tag">partial</span></dd>
         <dt>Controllers</dt>
-        <dd>Joy-Con, PlayStation and Xbox gamepads · a second phone as a controller through HyperConnect · 6DoF color-tracked controllers</dd>
+        <dd>Joy-Con, PlayStation and Xbox gamepads · a second phone as a controller with LokaConnect · 6DoF color-tracked controllers</dd>
         <dt>Runtime</dt>
-        <dd>Custom OpenXR runtime with on-device patching for OpenXR, Daydream and Cardboard APKs</dd>
+        <dd>Loka Vision Pro OpenXR runtime with on-device patching for OpenXR, Daydream and Cardboard APKs</dd>
         <dt>Built-in apps</dt>
-        <dd>GeckoView browser, calculator, calendar, clock</dd>
+        <dd>GeckoView browser, calculator, calendar, clock, AI assistant that runs offline</dd>
         <dt>Android apps</dt>
-        <dd>Windowed Android apps through Shizuku <span class="tag">partial</span></dd>
+        <dd>Windowed Android apps through Shizuku, started by the PC installer <span class="tag">partial</span></dd>
         <dt>PC hand tracking</dt>
-        <dd>HybridMagic companion for Windows tracks your hands with ONNX Runtime and DirectML and streams them to the phone</dd>
+        <dd>LokaHybrid for Windows tracks your hands with ONNX Runtime and DirectML and streams them to the phone</dd>
         <dt>Interface language</dt>
-        <dd>English</dd>
+        <dd>English, including voice commands</dd>
       </dl>
     </div>
   </section>
@@ -430,43 +525,6 @@
     </div>
   </section>
 
-  <section id="install" aria-labelledby="install-title">
-    <div class="wrap section">
-      <div class="section-head">
-        <span class="label">Install</span>
-        <h2 id="install-title">From download to inside the viewer in five steps.</h2>
-      </div>
-      <div class="install-grid">
-        <ol class="steps">
-          <li>Download the APK that matches your phone below.</li>
-          <li>Open it and allow installs from your browser if Android asks.</li>
-          <li>Launch Loka Vision Pro and grant camera access. Hand tracking and passthrough both need it.</li>
-          <li>In RealityLenses, choose your viewer model.</li>
-          <li>Tap <strong>Start XR experience</strong>, slide the phone into the viewer, and pinch to click.</li>
-        </ol>
-        <div>
-          <div class="downloads">
-            <div class="download-row">
-              <h3>Loka_Vision_Pro-arm64.apk</h3>
-              <p>64-bit · almost every phone sold since 2017. Start here. About 345 MB, so use Wi-Fi.</p>
-              <a class="btn btn-primary btn-sm" href="https://github.com/malikelbialy/loka-v2-pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">Download</a>
-            </div>
-            <div class="download-row">
-              <h3>Loka_Vision_Pro-armv7.apk</h3>
-              <p>32-bit · for older phones where the 64-bit APK won't install. About 290 MB.</p>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/malikelbialy/loka-v2-pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">Download</a>
-            </div>
-          </div>
-          <ul class="requirements">
-            <li><b>Android</b> 8.0 (API 26) or newer</li>
-            <li><b>Camera</b> required · ARCore support unlocks 6DoF</li>
-            <li><b>Older builds</b> on the <a href="https://github.com/malikelbialy/loka-v2-pro/releases">releases page</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="limits" aria-labelledby="limits-title">
     <div class="wrap section">
       <div class="section-head">
@@ -479,7 +537,7 @@
           <ul>
             <li>Hand tracking needs decent light and a calibrated viewer, and results vary between phones.</li>
             <li>Performance depends on your chipset and on how heavy the scene is.</li>
-            <li>Windowed Android apps only work after you install Shizuku yourself.</li>
+            <li>Shizuku stops when the phone restarts: run the installer again and pick <kbd>2</kbd>.</li>
           </ul>
         </div>
         <div>
@@ -505,9 +563,9 @@
           <p>Every copy of Loka Vision Pro comes with the right to its complete source code: to study it, change it and share it under the same license.</p>
           <p>Email us with the version you installed and we'll send the full corresponding source for that release, free of charge.</p>
         </div>
-        <a class="btn btn-ghost" href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20source%20request&amp;body=APK%20version%3A%20">Request the source</a>
+        <a class="btn btn-ghost" href="mailto:mr.malikelbialy@gmail.com?subject=Loka%20Vision%20Pro%20source%20request&amp;body=Version%3A%20">Request the source</a>
       </div>
-      <p class="credits">Built with code from MagicXR and PhoneXR by Samrat Beketov, used under GPL-3.0. Also uses GeckoView, ARCore, MediaPipe, ONNX Runtime, LuaJIT, libyuv and Resonance Audio.</p>
+      <p class="credits">Built with code from MagicXR and PhoneXR by Samrat Beketov, used under GPL-3.0. Also uses GeckoView, ARCore, MediaPipe, ONNX Runtime, LuaJIT, libyuv, Resonance Audio and Shizuku.</p>
     </div>
   </section>
 </main>
@@ -515,7 +573,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="#top">
-      <span class="brand-mark"><img src="logo.jpg" alt="" width="34" height="34"></span>
+      <img src="logo-mark.png" alt="" width="28" height="28">
       <span>Loka Vision Pro</span>
     </a>
     <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a>
@@ -526,6 +584,21 @@
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  const COPY_RESET_MS = 2000;
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.dataset.state = "done";
+        button.textContent = "Copied";
+      } catch {
+        button.dataset.state = "fail";
+        button.textContent = "Select + Ctrl+C";
+      }
+      setTimeout(() => { delete button.dataset.state; button.textContent = "Copy"; }, COPY_RESET_MS);
+    });
+  }
 </script>
 </body>
 </html>
