@@ -14,7 +14,7 @@ $ProgressPreference = 'SilentlyContinue'
 
 $AppPackage     = 'com.loka.visionpro'
 $ShizukuPackage = 'moe.shizuku.privileged.api'
-$ReleaseBase    = 'https://github.com/malikelbialy/loka-v2-pro/releases/latest/download'
+$ReleaseBase    = 'https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download'
 $PlatformTools  = 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip'
 $ShizukuRelease = 'https://api.github.com/repos/RikkaApps/Shizuku/releases/latest'
 $WorkDir        = Join-Path $env:LOCALAPPDATA 'LokaVisionPro'

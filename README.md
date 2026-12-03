@@ -2,7 +2,7 @@
 
 Website and downloads for Loka Vision Pro, mixed reality for Android phones in VR viewers.
 
-Live at https://malikelbialy.github.io/loka-v2-pro/
+Live at https://malikelbialy.github.io/Loka_Vision_Pro/
 
 ## Installing
 
