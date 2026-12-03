@@ -458,7 +458,7 @@
               <li><span class="cmd-step">Check the phone is connected</span><div class="cmd"><code>.\adb devices</code><button class="copy" type="button" data-copy=".\adb devices">Copy</button></div></li>
               <li><span class="cmd-step">Install Loka Vision Pro</span><div class="cmd"><code>.\adb install -r &quot;..\Loka_Vision_Pro-arm64.apk&quot;</code><button class="copy" type="button" data-copy=".\adb install -r &quot;..\Loka_Vision_Pro-arm64.apk&quot;">Copy</button></div></li>
               <li><span class="cmd-step">Install Shizuku</span><div class="cmd"><code>.\adb install -r &quot;..\Shizuku.apk&quot;</code><button class="copy" type="button" data-copy=".\adb install -r &quot;..\Shizuku.apk&quot;">Copy</button></div></li>
-              <li><span class="cmd-step">Open Shizuku once on the phone, then start it</span><div class="cmd"><code>.\adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh</code><button class="copy" type="button" data-copy=".\adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh">Copy</button></div></li>
+              <li><span class="cmd-step">Open Shizuku once on the phone, then start it</span><div class="cmd"><code>.\adb shell 'p=$(pm path moe.shizuku.privileged.api | head -n 1); $(dirname ${p#package:})/lib/*/libshizuku.so'</code><button class="copy" type="button" data-copy=".\adb shell 'p=$(pm path moe.shizuku.privileged.api | head -n 1); $(dirname ${p#package:})/lib/*/libshizuku.so'">Copy</button></div></li>
             </ol>
             <p class="cmd-foot">Took the armv7 zip? Swap <code>arm64</code> for <code>armv7</code> in the second command. After the phone restarts, run only the last one.</p>
           </div>
