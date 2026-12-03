@@ -4,13 +4,13 @@ Website and downloads for Loka Vision Pro, mixed reality for Android phones in V
 
 Live at https://malikelbialy.github.io/Loka_Vision_Pro/
 
-## Installing
+## Downloads
 
-Run [`Install-Loka-Vision-Pro.bat`](Install-Loka-Vision-Pro.bat) on Windows 10/11 with the phone plugged in (USB debugging on). It downloads Google's `platform-tools-latest-windows.zip`, installs the right APK with `adb install`, installs Shizuku and starts it over the cable. After the phone restarts, run it again and choose option 2.
+The site links to the latest release of this repository, which the app's Release workflow fills with:
 
-The download buttons and the installer use the latest release of this repository, which must hold:
+- `Loka_Vision_Pro-arm64.zip` and `Loka_Vision_Pro-armv7.zip`: the APK, Google's `platform-tools` (from `platform-tools-latest-windows.zip`), `Install.bat` and `README.txt` with the steps
+- `Loka_Vision_Pro-arm64.apk` and `Loka_Vision_Pro-armv7.apk`: the APK alone
 
-- `Loka_Vision_Pro-arm64.apk`
-- `Loka_Vision_Pro-armv7.apk`
+`Install.bat` installs the app over USB with `adb install`, then installs and starts Shizuku. After the phone restarts, run it again and choose 2.
 
 Loka Vision Pro is free software under GPL-3.0. Source requests: mr.malikelbialy@gmail.com

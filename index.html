@@ -188,11 +188,36 @@
   }
   .steps li:nth-child(1) { --c: var(--cyan); }
   .steps li:nth-child(2) { --c: var(--violet); }
-  .steps li:nth-child(3) { --c: var(--yellow); }
+  .steps li:nth-child(3) { --c: var(--magenta); }
   .steps h3 { margin: 4px 0 0; font-size: 19px; font-weight: 650; font-stretch: 96%; }
   .steps p { margin: 0; color: var(--ink-soft); font-size: 16px; }
-  .install-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-  .install-cta small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .pick-title { margin: 0 0 14px; font: 500 13px/1.5 var(--mono); color: var(--muted); }
+  .versions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .version {
+    display: grid; gap: 4px; padding: 18px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .version:hover { border-color: var(--muted); color: var(--ink); }
+  .version:active { background: var(--surface-2); }
+  .version--main { border-color: var(--cyan); }
+  .version--main:hover { border-color: var(--ink); }
+  .version-name { font-weight: 700; font-size: 20px; font-stretch: 92%; }
+  .version-name em { font: 500 11px/1 var(--mono); font-style: normal; color: #001417; background: var(--cyan); padding: 4px 6px; border-radius: 4px; margin-left: 8px; vertical-align: 3px; }
+  .version-note { color: var(--ink-soft); font-size: 15px; }
+  .version-file { font: 400 12px/1.6 var(--mono); color: var(--muted); margin-top: 6px; }
+  .version-help { margin: 0 0 36px; font-size: 14px; color: var(--muted); }
+
+  .zip { border: 1px solid var(--line); border-radius: var(--radius); background: #070809; margin-bottom: 16px; }
+  .zip-list { list-style: none; margin: 0; padding: 8px 0; }
+  .zip-list li { display: grid; grid-template-columns: 18px auto 1fr; align-items: center; gap: 12px; padding: 9px 16px; font-size: 14px; }
+  .zip-list code { color: var(--ink); }
+  .zip-list span:last-child { color: var(--muted); text-align: right; }
+  .zip-icon { width: 12px; height: 12px; border-radius: 3px; }
+  .zip-icon--apk { background: var(--cyan); }
+  .zip-icon--dir { background: var(--violet); }
+  .zip-icon--bat { background: var(--magenta); }
+  .zip-icon--txt { background: var(--yellow); }
 
   .terminal { border: 1px solid var(--line); border-radius: var(--radius); background: #070809; overflow: hidden; }
   .terminal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--mono); color: var(--muted); }
@@ -300,6 +325,9 @@
     .header-cta { margin-left: auto; }
     .source-box { grid-template-columns: 1fr; padding: 24px; }
     .terminal pre { font-size: 12px; }
+    .versions { grid-template-columns: 1fr; }
+    .zip-list li { grid-template-columns: 18px 1fr; row-gap: 2px; padding-block: 8px; }
+    .zip-list span:last-child { grid-column: 2; text-align: left; }
   }
   @media (max-width: 420px) {
     .stereo { padding: 10px; gap: 6px; border-radius: 16px; }
@@ -324,7 +352,7 @@
       <a href="#specs">Specs</a>
       <a href="#source">Source</a>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#install">Install</a>
+    <a class="btn btn-primary btn-sm header-cta" href="#install">Download</a>
   </div>
 </header>
 
@@ -336,13 +364,13 @@
         <h1>Your phone is <span class="c">already</span> a <span class="m">headset.</span></h1>
         <p class="lede">Slide it into a cheap VR viewer and Loka Vision Pro opens up the room around you: camera passthrough, 6DoF tracking through ARCore, and windows you move with a pinch of your fingers.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="Install-Loka-Vision-Pro.bat" download>
+          <a class="btn btn-primary" href="#install">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
-            Get the Windows installer
+            Download for your phone
           </a>
-          <a class="btn btn-ghost" href="#install">How installing works</a>
+          <a class="btn btn-ghost" href="#specs">Read the spec sheet</a>
         </div>
-        <p class="hero-note">Installs over USB with Google's platform-tools. No APK opened from the browser.</p>
+        <p class="hero-note">One zip: the app, Google's platform-tools and the steps. Installed over USB from Windows.</p>
       </div>
 
       <figure style="margin:0">
@@ -373,48 +401,64 @@
     <div class="wrap section">
       <div class="section-head">
         <span class="label">Install</span>
-        <h2 id="install-title">Installed from your PC, in one file.</h2>
-        <p>Phones often block a large APK opened from the browser as unsafe. The installer puts Loka Vision Pro on the phone over USB with Google's own tools, then switches on Shizuku so your Android apps can open in windows.</p>
+        <h2 id="install-title">One zip. Everything the install needs.</h2>
+        <p>Phones often block a large APK opened from the browser as unsafe. So the download is a zip for Windows: the app, Google's platform-tools and an installer that puts Loka Vision Pro on the phone over USB, then switches on Shizuku so your Android apps open in windows.</p>
       </div>
       <div class="install-grid">
         <div>
+          <h3 class="pick-title">1 · Pick your version</h3>
+          <div class="versions" role="list">
+            <a class="version version--main" role="listitem" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.zip">
+              <span class="version-name">arm64 <em>recommended</em></span>
+              <span class="version-note">Almost every phone sold since 2017</span>
+              <span class="version-file">Loka_Vision_Pro-arm64.zip · 209 MB</span>
+            </a>
+            <a class="version" role="listitem" href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.zip">
+              <span class="version-name">armv7</span>
+              <span class="version-note">Older phones running 32-bit Android</span>
+              <span class="version-file">Loka_Vision_Pro-armv7.zip · 202 MB</span>
+            </a>
+          </div>
+          <p class="version-help">Not sure? Take arm64. If the installer says your phone is 32-bit, come back for armv7.</p>
+
+          <h3 class="pick-title">2 · Run it from Windows</h3>
           <ol class="steps">
+            <li>
+              <h3>Unzip the whole download</h3>
+              <p>You get the APK, a <code>platform-tools</code> folder from Google, <code>Install.bat</code> and <code>README.txt</code> with every step.</p>
+            </li>
             <li>
               <h3>Turn on USB debugging</h3>
               <p>Settings › About phone: tap <b>Build number</b> 7 times. Then Settings › Developer options › <b>USB debugging</b>.</p>
             </li>
             <li>
-              <h3>Run the installer on Windows</h3>
-              <p>Double-click <code>Install-Loka-Vision-Pro.bat</code>, choose <kbd>1</kbd>, and plug the phone in with a data cable.</p>
-            </li>
-            <li>
-              <h3>Tap Allow, twice</h3>
-              <p>Once for USB debugging when you plug in, once for Shizuku when Loka Vision Pro opens. That's every tap it needs.</p>
+              <h3>Double-click Install.bat, tap Allow twice</h3>
+              <p>Once for USB debugging when you plug in, once for Shizuku when Loka Vision Pro opens.</p>
             </li>
           </ol>
-          <div class="install-cta">
-            <a class="btn btn-primary" href="Install-Loka-Vision-Pro.bat" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
-              Download installer
-            </a>
-            <small>Windows 10 / 11 · 7 KB · fetches about 350 MB</small>
-          </div>
         </div>
 
         <div>
-          <div class="terminal" aria-label="What the installer prints while it works">
-            <div class="terminal-bar"><span>Install-Loka-Vision-Pro.bat</span><span>Windows</span></div>
+          <div class="zip" aria-label="What is inside the zip">
+            <div class="terminal-bar"><span>Loka_Vision_Pro-arm64.zip</span><span>inside</span></div>
+            <ul class="zip-list">
+              <li><span class="zip-icon zip-icon--apk" aria-hidden="true"></span><code>Loka_Vision_Pro-arm64.apk</code><span>the app</span></li>
+              <li><span class="zip-icon zip-icon--dir" aria-hidden="true"></span><code>platform-tools\</code><span>Google's adb, from platform-tools-latest-windows</span></li>
+              <li><span class="zip-icon zip-icon--bat" aria-hidden="true"></span><code>Install.bat</code><span>installs over USB, starts Shizuku</span></li>
+              <li><span class="zip-icon zip-icon--txt" aria-hidden="true"></span><code>README.txt</code><span>the steps, offline</span></li>
+            </ul>
+          </div>
+
+          <div class="terminal" aria-label="What Install.bat prints while it works">
+            <div class="terminal-bar"><span>Install.bat</span><span>Windows</span></div>
 <pre><span class="t-dim">  1  Install or update Loka Vision Pro, then start Shizuku</span>
-<span class="t-dim">  2  Only start Shizuku again</span>
+<span class="t-dim">  2  Only start Shizuku again (after the phone restarts)</span>
 <span class="t-ask">  Choose 1 or 2: 1</span>
 
-<span class="t-step">==> Getting Google's platform-tools (adb)</span>
-<span class="t-ok">    platform-tools ready</span>
 <span class="t-step">==> Connect your phone</span>
     Waiting for you to tap "Allow" on the phone...
 <span class="t-ok">    Connected: Galaxy A54</span>
-<span class="t-step">==> Downloading Loka Vision Pro (arm64)</span>
-<span class="t-step">==> Installing Loka Vision Pro</span>
+<span class="t-step">==> Installing Loka_Vision_Pro-arm64.apk</span>
 <span class="t-ok">    Loka Vision Pro installed</span>
 <span class="t-step">==> Starting Shizuku over the cable</span>
 <span class="t-ok">    Shizuku is running</span>
@@ -424,15 +468,11 @@
           <details class="manual">
             <summary>Rather type the commands yourself?</summary>
             <div class="manual-body">
-              <ol>
-                <li>Download <a href="https://dl.google.com/android/repository/platform-tools-latest-windows.zip">platform-tools-latest-windows.zip</a> from Google and extract it.</li>
-                <li>Download the APK for your phone into the same <code>platform-tools</code> folder.</li>
-                <li>Open a terminal in that folder, plug the phone in and run:</li>
-              </ol>
+              <p>Open a terminal inside the unzipped <code>platform-tools</code> folder, plug the phone in and run:</p>
               <div class="cmd"><code>adb devices</code><button class="copy" type="button" data-copy="adb devices">Copy</button></div>
-              <div class="cmd"><code>adb install -r Loka_Vision_Pro-arm64.apk</code><button class="copy" type="button" data-copy="adb install -r Loka_Vision_Pro-arm64.apk">Copy</button></div>
+              <div class="cmd"><code>adb install -r ..\Loka_Vision_Pro-arm64.apk</code><button class="copy" type="button" data-copy="adb install -r ..\Loka_Vision_Pro-arm64.apk">Copy</button></div>
               <div class="cmd"><code>adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh</code><button class="copy" type="button" data-copy="adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh">Copy</button></div>
-              <p class="apk-links">APK files: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> (almost every phone since 2017, ~345 MB) · <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a> (older 32-bit phones, ~290 MB). Shizuku must be installed and opened once before its start command works.</p>
+              <p class="apk-links">Shizuku must be installed and opened once before its start command works. Just the APK, without the extras: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> · <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a></p>
             </div>
           </details>
         </div>
@@ -460,7 +500,7 @@
         <li>
           <span class="n">03</span>
           <h3>Windows go wherever you leave them</h3>
-          <p>Browse in a full GeckoView browser, keep a clock or calendar beside it, and open your Android apps in windows through Shizuku, which the installer starts for you.</p>
+          <p>Browse in a full GeckoView browser, keep a clock or calendar beside it, and open your Android apps in windows through Shizuku, which <code>Install.bat</code> starts for you.</p>
         </li>
         <li>
           <span class="n">04</span>
@@ -494,7 +534,7 @@
         <dt>Built-in apps</dt>
         <dd>GeckoView browser, calculator, calendar, clock, AI assistant that runs offline</dd>
         <dt>Android apps</dt>
-        <dd>Windowed Android apps through Shizuku, started by the PC installer <span class="tag">partial</span></dd>
+        <dd>Windowed Android apps through Shizuku, started by <code>Install.bat</code> <span class="tag">partial</span></dd>
         <dt>PC hand tracking</dt>
         <dd>LokaHybrid for Windows tracks your hands with ONNX Runtime and DirectML and streams them to the phone</dd>
         <dt>Interface language</dt>
@@ -537,7 +577,7 @@
           <ul>
             <li>Hand tracking needs decent light and a calibrated viewer, and results vary between phones.</li>
             <li>Performance depends on your chipset and on how heavy the scene is.</li>
-            <li>Shizuku stops when the phone restarts: run the installer again and pick <kbd>2</kbd>.</li>
+            <li>Shizuku stops when the phone restarts: run <code>Install.bat</code> again and pick <kbd>2</kbd>.</li>
           </ul>
         </div>
         <div>
