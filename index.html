@@ -281,6 +281,20 @@
   .limits ul { margin: 0 0 32px; padding: 0; list-style: none; }
   .limits li { padding: 14px 0; border-top: 1px solid var(--line); color: #e1e2e4; }
 
+  /* faq */
+  #faq { --accent: var(--sky); }
+  .faq { border-top: 1px solid var(--line); margin-left: calc(var(--label-col) + var(--col-gap)); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; font-size: 19px; font-stretch: 96%;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; font: 500 22px/1 var(--mono); color: var(--muted); flex: none; }
+  .faq-item[open] summary::after { content: "–"; color: var(--sky); }
+  .faq-item summary:hover { color: var(--sky); }
+  .faq-item p { margin: 0 0 22px; max-width: 46em; color: var(--ink-soft); }
+
   /* source */
   #source { --accent: var(--mint); }
   .source-box { display: grid; grid-template-columns: 1fr auto; gap: 24px var(--col-gap); align-items: end; padding: 32px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); }
@@ -307,6 +321,7 @@
     .spec dt { padding-bottom: 0; }
     .spec dd { border-top: 0; padding-top: 4px; }
     .limits { grid-template-columns: 1fr; }
+    .faq { margin-left: 0; }
   }
   @media (max-width: 720px) {
     .nav { display: none; }
@@ -337,6 +352,7 @@
       <a href="#install">Install</a>
       <a href="#inside">Inside the viewer</a>
       <a href="#specs">Specs</a>
+      <a href="#faq">FAQ</a>
       <a href="#source">Source</a>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="#install">Download</a>
@@ -549,7 +565,7 @@
           <ul>
             <li>Hand tracking needs decent light and a calibrated viewer, and results vary between phones.</li>
             <li>Performance depends on your chipset and on how heavy the scene is.</li>
-            <li>Shizuku stops when the phone restarts: plug in and run its start command again.</li>
+            <li>Shizuku stops when the phone restarts: start it again over Wi-Fi (Android 11+) or with its adb command.</li>
           </ul>
         </div>
         <div>
@@ -560,6 +576,45 @@
             <li>Multi-user shared sessions</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap section">
+      <div class="section-head">
+        <span class="label">Questions</span>
+        <h2 id="faq-title">Before you ask.</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>Why install from a PC instead of tapping the APK?</summary>
+          <p>Phones often flag a large APK opened from the browser as unsafe and refuse it. Installing over USB with Google's own <code>adb</code> skips that prompt, and the same cable starts Shizuku.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will updating wipe my settings?</summary>
+          <p>No. Every release is signed with the same key, so a new version installs over the old one. The app also tells you when a new version is out and can install it for you.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need the PC after every restart?</summary>
+          <p>Only for Shizuku, and only on Android 10 or older. From Android 11 on, Shizuku starts over Wi-Fi with wireless debugging: the app's Setup screen walks you through it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which version do I download?</summary>
+          <p>arm64 fits almost every phone sold since 2017. If <code>adb install</code> answers <code>INSTALL_FAILED_NO_MATCHING_ABIS</code>, your phone runs 32-bit Android: take armv7.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work without ARCore?</summary>
+          <p>Yes. Tracking drops to 3DoF (head rotation only) and the camera still shows the room. With ARCore you get 6DoF.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does Shizuku do, and is it safe?</summary>
+          <p>Shizuku is a free, open-source app that lets Loka Vision Pro open your Android apps in windows without root. It only runs when you start it, and it asks before any app may use it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Something isn't working. What should I send?</summary>
+          <p>Reproduce the problem, then run <code>.\adb logcat -d &gt; "$HOME\Desktop\loka-log.txt"</code> from the platform-tools folder and email the file to <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>.</p>
+        </details>
       </div>
     </div>
   </section>
