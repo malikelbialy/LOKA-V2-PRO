@@ -460,7 +460,7 @@
               <li><span class="cmd-step">Install Shizuku</span><div class="cmd"><code>.\adb install -r &quot;..\Shizuku.apk&quot;</code><button class="copy" type="button" data-copy=".\adb install -r &quot;..\Shizuku.apk&quot;">Copy</button></div></li>
               <li><span class="cmd-step">Open Shizuku once on the phone, then start it</span><div class="cmd"><code>.\adb shell 'p=$(pm path moe.shizuku.privileged.api | head -n 1); $(dirname ${p#package:})/lib/*/libshizuku.so'</code><button class="copy" type="button" data-copy=".\adb shell 'p=$(pm path moe.shizuku.privileged.api | head -n 1); $(dirname ${p#package:})/lib/*/libshizuku.so'">Copy</button></div></li>
             </ol>
-            <p class="cmd-foot">Took the armv7 zip? Swap <code>arm64</code> for <code>armv7</code> in the second command. After the phone restarts, run only the last one.</p>
+            <p class="cmd-foot">Shizuku is running when the last line reads <code>shizuku_starter exit with 0</code>. Then open Loka Vision Pro and tap Allow. Took the armv7 zip? Swap <code>arm64</code> for <code>armv7</code> in the second command. After the phone restarts, run only the last one.</p>
           </div>
           <p class="apk-links">Something not working? Run <code>.\adb logcat -d &gt; "$HOME\Desktop\loka-log.txt"</code> and email the file to <a href="mailto:mr.malikelbialy@gmail.com">mr.malikelbialy@gmail.com</a>. Just the APK, without the extras: <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-arm64.apk">arm64</a> · <a href="https://github.com/malikelbialy/Loka_Vision_Pro/releases/latest/download/Loka_Vision_Pro-armv7.apk">armv7</a></p>
         </div>
@@ -598,6 +598,10 @@
         <details class="faq-item">
           <summary>Do I need the PC after every restart?</summary>
           <p>Only for Shizuku, and only on Android 10 or older. From Android 11 on, Shizuku starts over Wi-Fi with wireless debugging: the app's Setup screen walks you through it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>The Shizuku command says &ldquo;No such file&rdquo; or &ldquo;not found&rdquo;</summary>
+          <p>Older guides start Shizuku with <code>start.sh</code>, a file that current Shizuku no longer creates: use the command above instead. If that one fails too, open Shizuku, tap <em>Start by connecting to a computer</em>, then <em>View command</em>, and run the command it shows with <code>.\</code> in front of <code>adb</code>.</p>
         </details>
         <details class="faq-item">
           <summary>Which version do I download?</summary>
